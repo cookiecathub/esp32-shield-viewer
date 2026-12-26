@@ -273,6 +273,7 @@ input{font:inherit}
         <img data-l="pour_open" src="art/pour_open.svg" alt="">
         <img data-l="pads" src="art/pads.svg" alt="">
         <img data-l="bsilk" src="art/bsilk.svg" alt="">
+        <img data-l="fsilk_body" src="art/fsilk_body.svg" alt="">
         <img data-l="fsilk" src="art/fsilk.svg" alt="">
         <img data-l="edge" src="art/edge.svg" alt="">
       </div>
@@ -670,6 +671,7 @@ document.querySelectorAll('#dock button').forEach(b => {
     state.layers[l] = !state.layers[l];
     b.setAttribute('aria-pressed', state.layers[l]?'true':'false');
     board.querySelectorAll(`img[data-l="${l}"]`).forEach(img => img.style.display = state.layers[l]?'':'none');
+    if (l === 'fsilk') board.querySelectorAll('img[data-l="fsilk_body"]').forEach(img => img.style.display = state.layers[l]?'':'none');
   };
 });
 
@@ -683,8 +685,8 @@ function setSide(s){
   $('#sideTag').textContent = s==='T'?'TOP':'BOT';
   // en BOT la seda inferior pasa al frente
   const order = s==='B'
-    ? ['mask','fcu_pour','bcu_pour','fcu_track','bcu_track','pour_open','pads','fsilk','bsilk','edge']
-    : ['mask','bcu_pour','fcu_pour','bcu_track','fcu_track','pour_open','pads','bsilk','fsilk','edge'];
+    ? ['mask','fcu_pour','bcu_pour','fcu_track','bcu_track','pour_open','pads','fsilk_body','fsilk','bsilk','edge']
+    : ['mask','bcu_pour','fcu_pour','bcu_track','fcu_track','pour_open','pads','bsilk','fsilk_body','fsilk','edge'];
   order.forEach(l => { const img = board.querySelector(`img[data-l="${l}"]`); if (img) board.appendChild(img); });
   apply();
 }
